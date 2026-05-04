@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forpost Security | Скоро открытие</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --card: #0f0f1a;
+            --border: #1a1a3e;
+            --neon-green: #00ff41;
+            --neon-cyan: #00f0ff;
+            --neon-purple: #b829ff;
+            --text: #e0e0ff;
+            --text-secondary: #8888aa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'JetBrains Mono', monospace;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: 
+                radial-gradient(ellipse at 50% 30%, rgba(0, 255, 65, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 80%, rgba(0, 240, 255, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(184, 41, 255, 0.05) 0%, transparent 50%);
+        }
+
+        /* Кибер-сетка */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(26, 26, 62, 0.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(26, 26, 62, 0.2) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            animation: gridPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes gridPulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* Частицы */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            animation: float 5s infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            30% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) translateX(80px); opacity: 0; }
+        }
+
+        /* Главный контейнер */
+        .container {
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        /* Логотип */
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8em;
+            font-weight: 900;
+            letter-spacing: 6px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 20px rgba(0, 255, 65, 0.4));
+        }
+
+        .subtitle {
+            font-size: 0.85em;
+            letter-spacing: 8px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        /* Карточка */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--neon-green);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+        }
+
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4em;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            color: var(--neon-green);
+        }
+
+        .card-text {
+            color: var(--text-secondary);
+            font-size: 0.85em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* Таймер */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .countdown-item {
+            background: rgba(0, 255, 65, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 15px;
+            min-width: 55px;
+        }
+
+        .countdown-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        .countdown-label {
+            font-size: 0.6em;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+        }
+
+        /* Прогресс-бар */
+        .progress-bar {
+            background: rgba(0, 255, 65, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            height: 8px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+            border-radius: 20px;
+            width: 78%;
+            animation: progressGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes progressGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(0, 255, 65, 0.4); }
+            50% { box-shadow: 0 0 25px rgba(0, 255, 65, 0.7); }
+        }
+
+        .progress-text {
+            font-size: 0.7em;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+        }
+
+        /* Список функций */
+        .features {
+            text-align: left;
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        .features li {
+            margin: 10px 0;
+            font-size: 0.82em;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .features li::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: var(--neon-green);
+        }
+
+        /* Соцсети */
+        .social-links {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.8em;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            padding: 8px 15px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+
+        .social-link:hover {
+            color: var(--neon-green);
+            border-color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.15);
+        }
+
+        /* Футер */
+        .footer {
+            font-size: 0.65em;
+            color: var(--text-secondary);
+            letter-spacing: 3px;
+            margin-top: 30px;
+        }
+
+        /* Адаптация */
+        @media (max-width: 480px) {
+            .logo { font-size: 2em; }
+            .countdown-item { padding: 8px 10px; min-width: 45px; }
+            .countdown-number { font-size: 1.2em; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Частицы -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Главный блок -->
+    <div class="container">
+        
+        <!-- Логотип -->
+        <div class="logo">FORPOST</div>
+        <div class="subtitle">SECURITY</div>
+
+        <!-- Карточка -->
+        <div class="card">
+            <div class="card-title">⚡ СКОРО ОТКРЫТИЕ</div>
+            <p class="card-text">
+                Мы создаём передовой инструмент кибер-защиты для мобильных устройств.
+                Шифрование, анализ угроз, защита от DDoS — всё в одном приложении.
+            </p>
+
+            <!-- Прогресс -->
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="progress-text">ГОТОВНОСТЬ: 78%</div>
+
+            <!-- Таймер -->
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">--</div>
+                    <div class="countdown-label">ДНЕЙ</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">--</div>
+                    <div class="countdown-label">ЧАСОВ</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">--</div>
+                    <div class="countdown-label">МИНУТ</div>
+                </div>
+            </div>
+
+            <!-- Функции -->
+            <p style="color: var(--neon-cyan); font-size: 0.8em; letter-spacing: 3px; margin-top: 20px;">
+                ЧТО ВНУТРИ:
+            </p>
+            <ul class="features">
+                <li>Шифрование файлов (AES)</li>
+                <li>Анализ источника атаки</li>
+                <li>DDoS Shield (2440+ соед/сек)</li>
+                <li>Анти-доксинг (фейковые данные)</li>
+                <li>SBSptS (замедление атак)</li>
+            </ul>
+        </div>
+
+        <!-- Футер -->
+        <div class="footer">
+            © 2026 FORPOST SECURITY<br>
+            ОБОРОНА, КОТОРАЯ АТАКУЕТ ПЕРВОЙ
+        </div>
+    </div>
+
+    <script>
+        // ===== ЧАСТИЦЫ =====
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 35; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // ===== ТАЙМЕР ОБРАТНОГО ОТСЧЁТА =====
+        function startCountdown() {
+            // Целевая дата: 1 января 2028
+            const targetDate = new Date('2028-01-01T00:00:00').getTime();
+            
+            function updateTimer() {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+                
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                
+                document.getElementById('days').textContent = days;
+                document.getElementById('hours').textContent = hours;
+                document.getElementById('minutes').textContent = minutes;
+            }
+            
+            updateTimer();
+            setInterval(updateTimer, 60000); // Обновление каждую минуту
+        }
+
+        // ===== ЗАПУСК =====
+        createParticles();
+        startCountdown();
+    </script>
+</body>
+</html>
